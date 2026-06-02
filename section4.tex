@@ -1,0 +1,160 @@
+% ============================================================
+%  section4.tex  –  Preliminary Results
+% ============================================================
+
+\section{Preliminary Results}
+
+\subsection{Stationarity of the Semantic Spread}
+
+We pool all spread observations across 50{,}000 conversations,
+yielding 283{,}528 paired measurements.  The augmented
+Dickey--Fuller test on the series yields a test statistic of
+$-103.4$ ($p < 10^{-6}$), rejecting nonstationarity at the 1\%
+level (critical value $-3.43$).  The pooled semantic spread is
+stationary.
+
+Figure~\ref{fig:rolling_mean} confirms this visually.  The rolling
+mean (window $= 2{,}000$) remains stable at
+$\hat{\mu}_S = 0.478$ across all 283{,}528 observations, consistent
+with the WLLN convergence $\bar{S}_n \xrightarrow{p} \mu_S$.  No
+systematic drift is visible across the full corpus.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/spread_timeseries.pdf}
+\caption{Rolling mean of pooled semantic spread $S(t)$
+(window $= 2{,}000$) across 283{,}528 turn pairs
+from 50{,}000 conversations. Global mean
+$\hat{\mu}_S = 0.478$ shown in red.}
+\label{fig:rolling_mean}
+\end{figure}
+\FloatBarrier
+
+\subsection{Distribution of AR(1) Persistence}
+
+Of 50{,}000 conversations, 31{,}960 (63.9\%) had sufficient spread
+observations ($\geq 4$ turn pairs) for AR(1) estimation.  After
+filtering extreme estimates ($|\hat{\theta}| \geq 2$), 30{,}881
+conversations were retained.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/theta_distribution_clean.pdf}
+\caption{Distribution of AR(1) persistence parameter
+$\hat{\theta}$ across 30{,}881 conversations
+with $|\hat{\theta}| < 2$. Mean $= -0.096$,
+median $= -0.109$. Dotted lines indicate the
+unit root boundary ($\theta = 1$) and zero.}
+\label{fig:theta}
+\end{figure}
+\FloatBarrier
+
+The mean persistence is $\hat{\theta} = -0.096$ (median
+$= -0.109$), with 93.3\% of conversations satisfying
+$|\hat{\theta}| < 1$.  The negative mean is an interesting finding:
+$\hat{\theta} < 0$ indicates oscillatory mean reversion, where
+speakers overcorrect the semantic gap each turn.  Instead of monotonically decaying towards the equilibrium, the spread oscillates around
+$\mu_S$, like a spring that overshoots a little bit.  This is consistent with the asymmetric front-loaded
+correction documented by \citet{chen2026accommodation}.
+
+\subsection{Volatility Predicts Persistence}
+
+We regress $\hat{\theta}$ on realized AI volatility $\sigma_A$,
+human volatility $\sigma_H$, and human turn-length variance.
+
+\begin{table}[htbp]
+\centering
+\caption{OLS regression of AR(1) persistence $\hat{\theta}$ on
+volatility predictors ($n = 30{,}881$).  Predictors are
+standardized.  $R^2 = 0.019$, $F = 194.8$, $p < 10^{-100}$.}
+\label{tab:ols}
+\begin{tabular}{lrrrr}
+\toprule
+Predictor & Coeff & Std.\ Err & $t$ & $p$ \\
+\midrule
+Intercept                    & $-0.096$ & $0.003$ & $-31.4$ & $<0.001$ \\
+$\sigma_A$ (AI volatility)   & $-0.022$ & $0.004$ & $-6.3$  & $<0.001$ \\
+$\sigma_H$ (Human volatility)& $-0.059$ & $0.004$ & $-16.7$ & $<0.001$ \\
+Length variance              & $+0.007$ & $0.003$ & $2.1$   & $0.032$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three predictors are significant.  Higher volatility on either
+side predicts more negative $\hat{\theta}$, which means more oscillatory correction.  Interestingly, human volatility
+($\beta = -0.059$) has nearly three times the effect of AI
+volatility ($\beta = -0.022$), suggesting the human side drives the
+oscillatory dynamic more than the AI side.  While the OLS model only explains
+1.9\% of variance in $\hat{\theta}$, it is highly significant because of the sample size
+($F = 194.8$, $p < 10^{-100}$), consistent with cointegration
+strength being influenced by many factors beyond output volatility
+alone.
+\FloatBarrier
+
+\subsection{Spread Increment Distribution}
+
+We pool 233{,}528 spread increments $\Delta S(t)$ across all
+conversations.  The empirical distribution is approximately
+symmetric (skewness $= 0.12$) and zero-mean
+($\overline{\Delta S} = 0.023$), consistent with the CLT prediction
+of a Normal stationary distribution for the innovations.  However,
+excess kurtosis $= 0.77$ indicates modest fat tails. It has slightly more mass in the tails
+than a Normal model predicts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/spread_increment_hist.pdf}
+\caption{Empirical distribution of spread increments
+$\Delta S(t)$ pooled across 233{,}528
+observations, with Normal fit overlaid (red).}
+\label{fig:increments}
+\end{figure}
+\FloatBarrier
+
+The CLT prediction is approximately but not exactly correct.  The
+deviation is statistically significant at this sample size but modest in practice. The distribution is close to Normal in shape,
+with slightly heavier tails from occasional large
+correction events.  Note that $S(t)$ itself is right-skewed and
+non-Normal, as cosine distance is bounded at zero; the CLT
+applies to the increments $\Delta S(t)$.
+
+\subsection{Chebyshev Concentration}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/chebyshev_bound.pdf}
+\caption{Chebyshev bound $1/k^2$ versus empirical tail
+fraction of $\Delta S(t)$ across
+$k \in [1, 5]$.}
+\label{fig:chebyshev}
+\end{figure}
+\FloatBarrier
+
+At $k = 2$, the Chebyshev bound predicts at most 25.0\% of
+increments deviate by more than $2\sigma_{\Delta S}$. The empirical
+rate is 6.85\%, so the bound is $3.6\times$ too conservative.  At
+$k = 3$, the bound predicts 11.1\% while the empirical rate is 0.44\%
+--- $25\times$ too conservative.  By $k = 3.75$, the empirical tail
+is effectively zero.  These results confirm that semantic spread
+increments are highly concentrated around zero, and the interaction
+is far more predictable than the Chebyshev worst case allows.
+
+\subsection{Synthesis: How Random Is Human--AI Interaction?}
+
+Taken together, the results answer the central question.
+Human--AI interaction is not fundamentally random at the system
+level.  The pooled semantic spread is stationary
+(ADF $= -103.4$, $p \approx 0$), with a stable equilibrium at
+$\hat{\mu}_S = 0.478$ confirmed by WLLN convergence.  The conversation spread is clearly cointegrated and mean-reverting: 93.3\% of conversations exhibit
+$|\hat{\theta}| < 1$, and both AI and human volatility significantly
+predict persistence.  The residual randomness is small, symmetric,
+and well-concentrated. They can be characterized by three parameters: mean
+$\approx 0$, standard deviation $= 0.276$, excess kurtosis $= 0.77$.
+Chebyshev bounds are $25\times$ too conservative at $3\sigma$,
+confirming the interaction is far more predictable than the
+distribution-free worst case.  The modest fat tails indicate
+occasional large correction events, where speakers sometimes make large
+semantic jumps requiring aggressive overcorrection. However, these are
+bounded and do not threaten the overall stationarity of the process.
+Human--AI interaction resembles a cointegrated pairs trade:
+individually noisy, jointly structured, and approximately Gaussian with fatter tails in its residual randomness.

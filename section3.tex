@@ -1,0 +1,139 @@
+% ============================================================
+%  section3.tex  –  Probabilistic Model and Methods
+% ============================================================
+
+\section{Probabilistic Model and Methods}
+
+\subsection{Dataset}
+
+We analyze conversations from LMSYS-Chat-1M \citep{zheng2024}, a
+large-scale dataset of conversations between humans and
+deployed LLMs.  We collect the
+first 50{,}000 English conversations with at least six turns.  Of the 50,000 conversations, 31,960 (63.9\%) had sufficient spread
+observations ($\geq 4$ turn pairs) for AR(1) estimation; after
+filtering extreme persistence estimates ($|\hat{\theta}| \geq 2$),
+30,881 conversations were retained for cross-sectional analysis.
+
+\subsection{Semantic Embeddings}
+
+We represent each turn as a point in $\mathbb{R}^{384}$ using
+Sentence-BERT \citep{reimers2019}, specifically the
+all-MiniLM-L6-v2 model.  SBERT is trained so that semantically
+similar sentences map to nearby vectors under cosine distance.  Let $H(t) \in \mathbb{R}^{384}$ and $A(t) \in
+\mathbb{R}^{384}$ denote the embeddings of the human and AI turns
+at turn $t$, respectively.
+
+\subsection{Stochastic Model}
+
+Following \citet{arora2016}, we model each speaker's semantic
+trajectory as a discrete-time random walk in embedding space:
+%
+\begin{align}
+  H(t) &= H(t-1) + \varepsilon_H(t), \qquad
+          \varepsilon_H(t) \overset{\text{iid}}{\sim}
+          (0,\,\sigma_H^2), \\
+  A(t) &= A(t-1) + \varepsilon_A(t), \qquad
+          \varepsilon_A(t) \overset{\text{iid}}{\sim}
+          (0,\,\sigma_A^2).
+\end{align}
+%
+Both processes are individually I(1) (nonstationary and drifting).
+The semantic spread at turn $t$ is defined as the cosine distance
+between speakers:
+%
+\begin{equation}
+  S(t) = 1 - \cos\!\bigl(H(t),\,A(t)\bigr).
+\end{equation}
+%
+Under the null hypothesis of no cointegration, $S(t)$ is itself nonstationary.  Under
+cointegration, the asymmetric corrective dynamic is formalized by
+the vector error-correction model (VECM):
+%
+\begin{align}
+  \Delta H(t) &= \alpha_1\,S(t-1) + u_1(t), \\
+  \Delta A(t) &= \alpha_2\,S(t-1) + u_2(t),
+\end{align}
+%
+where $\alpha_1, \alpha_2 \geq 0$ are the error-correction loadings
+governing how aggressively each speaker closes the gap.
+The VECM implies that $S(t)$ is pulled back toward equilibrium each
+turn by a force proportional to the previous gap.  We model this
+directly as a stationary AR(1) Markov chain:
+%
+\begin{equation}
+  S(t) = \theta\,S(t-1) + \eta(t), \qquad |\theta| < 1, \qquad
+         \eta(t) \overset{\text{iid}}{\sim} (0,\,\sigma_\eta^2),
+\end{equation}
+%
+where $|\theta| < 1$ is the persistence parameter, with $\theta$
+close to zero indicating fast reversion and $\theta$ negative
+indicating oscillatory overcorrection.  The unique
+stationary distribution of this Markov chain, by the CLT for
+stationary processes, is:
+%
+\begin{equation}
+  S \;\sim\; \mathcal{N}\!\left(\mu_S,\;
+  \frac{\sigma_\eta^2}{1 - \theta^2}\right).
+\end{equation}
+%
+This is the distributional prediction we test empirically in
+Section~4.  By the WLLN, the sample mean spread $\bar{S}_n =
+\frac{1}{n}\sum_{t=1}^{n} S(t)$ converges in probability to
+$\mu_S$ as the number of conversations $n \to \infty$, validating
+our cross-sectional estimates.  We assess the Gaussian
+approximation by computing empirical skewness and excess kurtosis
+of $\Delta S(t)$ and comparing them to the Normal benchmarks of
+zero, and bound deviations via the Chebyshev inequality.
+
+\subsection{Cointegration Testing}
+
+Because individual conversations are short (median 4 turn pairs),
+the ADF test has insufficient power within a single conversation.
+We instead test aggregate stationarity by pooling all spread
+observations across conversations into a single series and applying
+the augmented Dickey--Fuller (ADF) test \citep{engle1987} to the
+pooled series.  Rejection of nonstationarity in the pooled
+series indicates that the spread distribution is stable across the
+corpus.
+
+We separately estimate $\hat{\theta}$ per conversation by OLS
+regression of $S(t)$ on $S(t-1)$:
+%
+\begin{equation}
+  S(t) = \hat{\theta}\,S(t-1) + \hat{\eta}(t),
+\end{equation}
+%
+retaining conversations with $|\hat{\theta}| < 2$ to exclude
+degenerate short-series estimates.  The collection
+$\{\hat{\theta}_i\}_{i=1}^{30881}$ characterizes the
+cross-sectional distribution of persistence.  We then regress
+$\hat{\theta}$ on realized volatility:
+%
+\begin{equation}
+  \sigma_A^{(i)} = \frac{1}{T_i-1}
+  \sum_{t=2}^{T_i} \bigl\|A^{(i)}(t) - A^{(i)}(t-1)\bigr\|,
+\end{equation}
+%
+alongside $\sigma_H^{(i)}$ and human turn-length variance, via OLS
+with CLT-based confidence intervals.
+
+\subsection{Distribution Analysis}
+
+We characterize the empirical distribution of spread increments
+$\Delta S(t) = S(t) - S(t-1)$ pooled across all conversations.
+We compute empirical skewness and excess kurtosis of $\Delta S(t)$,
+comparing against the Normal benchmarks of zero (confirmed by
+standard normality tests).  We compute the Chebyshev bound on
+increments:
+%
+\begin{equation}
+  P\!\bigl(|\Delta S(t) - \mu_{\Delta S}|
+  \geq k\sigma_{\Delta S}\bigr) \leq \frac{1}{k^2},
+\end{equation}
+%
+and compare it against the empirical exceedance rate across
+$k \in [1,5]$.  If increments are approximately Normal, empirical
+exceedance will fall well below the Chebyshev bound.  Fat tails
+would cause exceedance to approach the bound, indicating that large
+correction events are more frequent than the Gaussian model
+predicts.

@@ -1,0 +1,53 @@
+\section{Literature Review}
+
+Human--AI conversation is a sequential, two-agent process where a human
+and a language model exchange turns over time.  Whether this process is fundamentally random does not have an obvious answer.  Each speaker introduces noise
+at every turn, but the natural progression of communication requires a
+sustained balance.  Three bodies of literature address this question.
+
+The probabilistic structure of dialogue has been studied by \citet{stolcke2000},
+who model dialogue acts (question, answer, clarification, acknowledgment) as
+latent states in a hidden Markov model (HMM).  From corpus data, they learned
+transition probabilities between acts.  Their results show that turn-by-turn
+conversational structure obeys learnable stochastic dynamics.  While conversations can be extraordinarily complex, they still follow an organized
+randomness.  The question is \emph{how} organized, and which factors drive
+the degree of organization.
+
+A second line of work provides the geometric vocabulary needed to measure
+conversational content quantitatively.  \citet{arora2016} propose the
+RAND-WALK model, in which a latent discourse vector $\mathbf{c}_t$ undergoes
+a slow random walk through a high-dimensional embedding space and each word
+is generated with probability proportional to
+$\exp(\mathbf{v}_w^\top \mathbf{c}_t)$.  The speaker's semantic position at
+turn $t$ is transformed to a continuous stochastic process with well-defined
+increment structure.  \citet{hashimoto2016} independently model text
+generation as a random walk on words embedded as vectors in a metric space,
+which provides complementary theoretical support for this geometric view of
+semantic trajectories.  \citet{reimers2019} implement this at the sentence
+level using Sentence-BERT, whose cosine distances provide a scalar similarity
+measure between any two embedding vectors, allowing turn-level trajectories
+to be constructed and analyzed statistically.  \citet{chen2026accommodation} find that in Human--AI conversation, both
+speakers' surface-level function word patterns (pronoun usage, articles,
+prepositions) converge in linguistic style space.  Precisely, the AI
+front-loads its adaptation at the first turn
+(static effect: $\beta_1 = +0.068$, $p < 0.001$) while the human converges
+progressively across subsequent turns
+(progressive interaction: $\beta_3 = +0.004$, $p = 0.003$).  The same
+pattern appears in human--human dialogue ($p = 0.022$).  The extension of
+this asymmetric corrective structure to SBERT's semantic embedding space
+should be investigated.
+
+\citet{engle1987} developed the tool for modeling two coupled non-stationary
+processes with a shared attractor using cointegration.  Two individually
+integrated (non-stationary) series are cointegrated if their spread is
+stationary and mean-reverts towards a long-run equilibrium even as each
+series drifts.  While developed for financial time series, cointegration has
+been applied in psychology and the social sciences: \citet{stroekunold2012}
+demonstrate its use for dyadic human interaction, showing that two interacting
+agents sharing a common goal produce cointegrated processes even when each
+agent's trajectory is individually non-stationary.  In addition, the
+associated vector error-correction model (VECM) recovers how much each side
+corrects toward equilibrium when the gap opens.  No prior work has modeled
+Human--AI conversation as a bivariate cointegrated process in semantic
+embedding space.  Prior work have also yet to characterize the empirical
+distribution of the turn-by-turn semantic spread between speakers.

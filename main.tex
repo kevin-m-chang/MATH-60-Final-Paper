@@ -1,0 +1,60 @@
+% ============================================================
+%  main.tex  –  How Random Is Human-AI Interaction?
+%  MATH 60 Final Paper  |  Dartmouth College  |  June 2026
+% ============================================================
+
+\documentclass[11pt]{article}
+
+% ── Geometry ────────────────────────────────────────────────
+\usepackage[margin=1in]{geometry}
+
+% ── Math ────────────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% ── Bibliography ────────────────────────────────────────────
+\usepackage[round, sort, authoryear]{natbib}
+
+% ── Typography & Graphics ───────────────────────────────────
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+
+% ── Hyperlinks (must be loaded last) ────────────────────────
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+% ── Theorem environments ────────────────────────────────────
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ── Title block ─────────────────────────────────────────────
+\title{How Random Is Human-AI Interaction?\\
+       A Cointegrated Bivariate Process Model of Conversation}
+\author{Kevin M.\ Chang\\
+        \small Dartmouth College}
+\date{June 2026}
+
+% ============================================================
+\begin{document}
+
+\maketitle
+
+% ── Sections ────────────────────────────────────────────────
+\input{section1}   % Literature Review
+\input{section2}   % Model Setup
+\input{section3}   % Methodology
+\input{section4}   % Empirical Results
+\input{section5}   % Discussion and Conclusion
+
+% ── Bibliography ────────────────────────────────────────────
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,42 @@
+% ============================================================
+%  section5.tex  –  Future Directions
+% ============================================================
+
+\section{Future Directions}
+
+The volatility regression (Section~4) establishes
+that $\sigma_A$ and $\sigma_H$ predict persistence $\hat{\theta}$,
+but the analysis is observational.  Both volatility measures are
+endogenous to the conversation because a human who asks complex questions
+will naturally induce higher AI semantic variance.  A controlled
+experiment can manipulate AI output volatility by varying
+the sampling temperature parameter across fixed conversation prompts, while
+holding human behavior constant.  This would establish a causal
+relationship between AI volatility and cointegration strength, and
+test whether the negative-$\hat{\theta}$ regime (oscillatory
+reversion, mean $= -0.096$) is triggered at a specific volatility
+threshold.
+
+The AR(1) model assumes the spread depends only on the previous
+turn.  The oscillatory reversion finding ($\hat{\theta} < 0$ in
+58.9\% of conversations) raises the question of whether higher-order
+dependence can explain this. If $S(t)$ depends on turns $t-1$ and
+$t-2$ jointly, an AR($p$) extension with model order selected by
+BIC would test whether the conversation has multi-turn memory.  If
+AR(2) fits significantly better than AR(1), the Markov assumption is
+violated and the Chapman--Kolmogorov equations underlying the
+transition kernel would need to be extended to account for the
+additional lag structure.
+
+The cross-sectional distribution of $\hat{\theta}$ has substantial
+variance ($\mathrm{std} = 0.540$), indicating that cointegration
+strength varies widely across conversations.  The current analysis
+treats all conversations as draws from the same process.  A
+hierarchical model that places a prior over $\theta$ and conditioning
+on speaker-level and model-level covariates would decompose this
+variance into components attributable to the human, the AI model,
+and their interaction.  Given the fat-tailed increment distribution
+(excess kurtosis $= 0.77$), a Student-$t$ innovation model may
+better capture the occasional large correction events than the
+Gaussian AR(1), providing tighter concentration bounds than the
+distribution-free Chebyshev guarantee.

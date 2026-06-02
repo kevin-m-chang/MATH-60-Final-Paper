@@ -1,0 +1,40 @@
+% ============================================================
+%  section2.tex  –  Research Goals
+% ============================================================
+
+\section{Research Goals}
+
+Cointegration originates in financial mathematics for
+pairs trading.  Two assets sharing a common fundamental value drift
+individually as random walks, but their spread mean-reverts by arbitrage. When one asset is cheap relative to the other, traders buy the cheap leg and sell the expensive one, driving the
+spread back toward equilibrium and enforces cointegration.  Human--AI conversation shares a direct
+analogy as both speakers intend to communicate effectively.  When their intents drift apart, each speaker acts as
+their own arbitrageur, correcting toward the other.  This is rooted in our literature review.  \citet{chen2026accommodation} measure this corrective dynamic empirically in linguistic style space,
+and \citet{stroekunold2012} show evidence of cointegrated processes in psychosocial data.  We ask whether the same cointegrated structure holds in SBERT's semantic
+embedding space.
+
+\bigskip
+\noindent\textbf{Research Goal 1: Cointegration.}  Is the Human--AI semantic
+spread stationary across conversations in
+LMSYS-Chat-1M \citep{zheng2024}?  If so, does cointegration strength
+vary with how much the AI's semantic output fluctuates turn-to-turn?
+
+\bigskip
+\noindent\textbf{Research Goal 2: Spread Distribution.}  When the
+spread is stationary, does its empirical distribution converge to the
+Normal predicted by the CLT for stationary Markov chains, or does it
+exhibit fat tails, indicating correction events too large and too
+frequent to converge to Gaussian?
+
+\bigskip
+If RG1 holds, then Human--AI interaction is not fundamentally random.  A
+shared communicative anchor drives the process, and its strength
+is determined by semantic variance.  By the WLLN, the sample mean spread converges in probability to the
+true equilibrium $\mu_S$ as the number of conversations grows. The
+interaction has a stable expectation, and our estimates of
+cointegration strength are meaningful.  If RG2 holds and the
+distribution is Gaussian, the residual randomness is bounded and
+predictable. Chebyshev concentration bounds are tight, and the
+interaction is well-approximated by its mean and variance alone.  Fat
+tails would imply that large correction events occur far more
+often than a Normal model predicts and Chebyshev bounds become loose.
